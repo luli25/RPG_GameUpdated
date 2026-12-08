@@ -1,24 +1,22 @@
+// Generic state class for all entities
+
 using UnityEngine;
 
 public abstract class EntityState
 {
-    protected Player player;
     protected StateMachine stateMachine;
     protected string animBoolName;
 
     protected Animator anim;
     protected Rigidbody2D rb;
-    protected PlayerInputSet input;
 
-    public EntityState(Player _player, StateMachine _stateMachine, string _animBoolName)
+    public EntityState(Entity entity, StateMachine stateMachine, string animBoolName)
     {
-        this.player = _player;
-        this.stateMachine = _stateMachine;
-        this.animBoolName = _animBoolName;
+        this.stateMachine = stateMachine;
+        this.animBoolName = animBoolName;
 
-        anim = player.animator;
-        rb = player.rb;
-        input = player.playerInput;
+        anim = entity.animator;
+        rb = entity.rb;
     }
 
     public virtual void Enter()
@@ -28,7 +26,6 @@ public abstract class EntityState
 
     public virtual void Update()
     {
-        anim.SetFloat("yVelocity", rb.linearVelocity.y);
     }
 
     public virtual void Exit()

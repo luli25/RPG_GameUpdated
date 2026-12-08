@@ -1,18 +1,22 @@
-
 public class StateMachine
 {
-    public EntityState currentState {  get; private set; }
+    public EntityState currentState { get; private set; }
 
-    public void Initialize(EntityState _startState)
+    public void Initialize(EntityState startState)
     {
-        currentState = _startState;
+        currentState = startState;
         currentState.Enter();
     }
 
-    public void ChangeState(EntityState _newState)
+    public void ChangeState(EntityState newState)
     {
         currentState.Exit();
-        currentState = _newState;
+        currentState = newState;
         currentState.Enter();
+    }
+
+    public void UpdateActiveState()
+    {
+        currentState.Update();
     }
 }

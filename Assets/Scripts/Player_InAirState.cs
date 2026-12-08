@@ -1,8 +1,7 @@
-using UnityEngine;
-
-public class Player_InAirState : EntityState
+public class Player_InAirState : PlayerState
 {
-    public Player_InAirState(Player _player, StateMachine _stateMachine, string _animBoolName) : base(_player, _stateMachine, _animBoolName)
+    public Player_InAirState(Player player, StateMachine stateMachine, string animBoolName)
+        : base(player, stateMachine, animBoolName)
     {
     }
 

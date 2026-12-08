@@ -1,8 +1,7 @@
-using UnityEngine;
-
-public class Player_GroundedState : EntityState
+public class Player_GroundedState : PlayerState
 {
-    public Player_GroundedState(Player _player, StateMachine _stateMachine, string _animBoolName) : base(_player, _stateMachine, _animBoolName)
+    public Player_GroundedState(Player player, StateMachine stateMachine, string animBoolName)
+        : base(player, stateMachine, animBoolName)
     {
     }
 
@@ -15,7 +14,7 @@ public class Player_GroundedState : EntityState
             stateMachine.ChangeState(player.fallState);
         }
 
-        if(input.Player.Jump.WasPressedThisFrame())
+        if (input.Player.Jump.WasPressedThisFrame())
         {
             stateMachine.ChangeState(player.jumpState);
         }
