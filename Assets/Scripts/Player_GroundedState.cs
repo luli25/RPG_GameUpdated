@@ -9,7 +9,7 @@ public class Player_GroundedState : PlayerState
     {
         base.Update();
 
-        if (rb.linearVelocity.y < 0)
+        if (!player.groundDetected)
         {
             stateMachine.ChangeState(player.fallState);
         }

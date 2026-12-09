@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : Entity
 {
@@ -33,17 +34,30 @@ public class Player : Entity
     {
         playerInput.Enable();
 
-        playerInput.Player.Movement.performed += context => moveInput = context.ReadValue<Vector2>();
-        playerInput.Player.Movement.canceled += context => moveInput = Vector2.zero;
+        playerInput.Player.Movement.performed += OnMovementPerformed;
+        playerInput.Player.Movement.canceled += OnMovementCanceled;
     }
 
     private void OnDisable()
     {
+        playerInput.Player.Movement.performed -= OnMovementPerformed;
+        playerInput.Player.Movement.canceled -= OnMovementCanceled;
+        
         playerInput.Disable();
     }
 
     private void Start()
     {
         stateMachine.Initialize(idleState);
+    }
+    
+    private void OnMovementPerformed(InputAction.CallbackContext context)
+    {
+        moveInput = context.ReadValue<Vector2>();
+    }
+
+    private void OnMovementCanceled(InputAction.CallbackContext context)
+    {
+        moveInput = Vector2.zero;
     }
 }
