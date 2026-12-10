@@ -14,6 +14,7 @@ public class Player : Entity
     [Header("Movement details")]
     public float moveSpeed;
     public float jumpForce = 5f;
+    public float coyoteTime = 0.12f;
 
     [Range(0, 1)]
     public float inAirMoveSpeed = 0.7f;
