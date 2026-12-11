@@ -23,7 +23,7 @@ public class Player_FallState : Player_InAirState
 
         coyoteTimer -= Time.deltaTime;
 
-        if (coyoteTimer > 0 && input.Player.Jump.WasPressedThisFrame())
+        if (coyoteTimer > 0 && player.jumpBuffered)
         {
             stateMachine.ChangeState(player.jumpState);
             return;
@@ -31,7 +31,11 @@ public class Player_FallState : Player_InAirState
 
         if (player.groundDetected)
         {
-            if (player.moveInput.x != 0)
+            if (player.jumpBuffered)
+            {
+                stateMachine.ChangeState(player.jumpState);
+            }
+            else if (player.moveInput.x != 0)
             {
                 stateMachine.ChangeState(player.moveState);
             }

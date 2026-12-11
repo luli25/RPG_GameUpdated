@@ -15,13 +15,19 @@ public class Player : Entity
     public float moveSpeed;
     public float jumpForce = 5f;
     public float coyoteTime = 0.12f;
+    public float jumpBufferTime = 0.15f;
+    private float jumpBufferCounter;
+    
+    public bool jumpBuffered => jumpBufferCounter > 0f;
+
+    public void ConsumeJumpBuffer() => jumpBufferCounter = 0;
 
     [Range(0, 1)]
     public float inAirMoveSpeed = 0.7f;
 
     protected override void Awake()
     {
-        base.Awake(); // crea animator, rb y stateMachine
+        base.Awake();
 
         playerInput = new PlayerInputSet();
 
@@ -29,6 +35,12 @@ public class Player : Entity
         moveState = new Player_MoveState(this, stateMachine, "isRunning");
         jumpState = new Player_JumpState(this, stateMachine, "jumpFall");
         fallState = new Player_FallState(this, stateMachine, "jumpFall");
+    }
+
+    protected override void Update()
+    {
+        HandleJumpBuffer();
+        base.Update();
     }
 
     private void OnEnable()
@@ -60,5 +72,15 @@ public class Player : Entity
     private void OnMovementCanceled(InputAction.CallbackContext context)
     {
         moveInput = Vector2.zero;
+    }
+
+    private void HandleJumpBuffer()
+    {
+        jumpBufferCounter -= Time.deltaTime;
+        
+        if (playerInput.Player.Jump.WasPressedThisFrame())
+        {
+            jumpBufferCounter = jumpBufferTime;
+        }
     }
 }

@@ -11,6 +11,7 @@ public class Player_JumpState : Player_InAirState
     {
         base.Enter();
         
+        player.ConsumeJumpBuffer();
         player.SetVelocity(rb.linearVelocity.x, player.jumpForce);
     }
 
