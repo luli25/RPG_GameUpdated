@@ -20,6 +20,11 @@ public class Player_FallState : Player_InAirState
     public override void Update()
     {
         base.Update();
+        
+        if (stateMachine.currentState != this)
+        {
+            return;
+        }
 
         coyoteTimer -= Time.deltaTime;
 

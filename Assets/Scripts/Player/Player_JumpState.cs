@@ -18,6 +18,11 @@ public class Player_JumpState : Player_InAirState
     public override void Update()
     {
         base.Update();
+        
+        if (stateMachine.currentState != this)
+        {
+            return;
+        }
 
         if (rb.linearVelocity.y < 0)
         {

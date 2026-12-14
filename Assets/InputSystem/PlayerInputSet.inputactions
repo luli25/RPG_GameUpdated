@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "PlayerInputSet",
     "maps": [
         {
@@ -18,6 +19,15 @@
                     "name": "Jump",
                     "type": "Button",
                     "id": "b744e1f7-ad39-4bbb-a350-5009eb0345c6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Dash",
+                    "type": "Button",
+                    "id": "2dc42c6b-c6fe-491e-90bc-e25ba0161e4b",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -88,6 +98,17 @@
                     "processors": "",
                     "groups": ";Keyboard & Mouse",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e9591060-7441-4752-91cb-e98b381fada7",
+                    "path": "<Keyboard>/leftShift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Dash",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

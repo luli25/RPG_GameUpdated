@@ -9,6 +9,11 @@ public class Player_MoveState : Player_GroundedState
     public override void Update()
     {
         base.Update();
+        
+        if (stateMachine.currentState != this)
+        {
+            return;
+        }
 
         if(player.moveInput.x == 0)
         {
