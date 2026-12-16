@@ -32,4 +32,9 @@ public abstract class EntityState
     {
         anim.SetBool(animBoolName, false);
     }
+
+    public virtual void AnimationTrigger()
+    {
+        
+    }
 }

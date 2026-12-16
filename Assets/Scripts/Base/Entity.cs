@@ -75,4 +75,14 @@ public abstract class Entity : MonoBehaviour
                 wallCheck.position + new Vector3(wallCheckDistance * facingDir, 0));
         }
     }
+    
+    public void CurrentStateAnimationTrigger()
+    {
+        stateMachine.currentState.AnimationTrigger();
+    }
+
+    public virtual void DamageTargets()
+    {
+        
+    }
 }

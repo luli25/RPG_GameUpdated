@@ -8,6 +8,7 @@ public class Player : Entity
     public Player_JumpState jumpState { get; private set; }
     public Player_FallState fallState { get; private set; }
     public Player_DashState dashState { get; private set; }
+    public Player_AttackState attackState { get; private set; }
 
     public Vector2 moveInput { get; private set; }
     public PlayerInputSet playerInput { get; private set; }
@@ -34,6 +35,12 @@ public class Player : Entity
     private float lastDashEndTime = -999f;
 
     public bool airDashAvailable { get; private set; } = true;
+    
+    [Header("Attack details")]
+    [SerializeField] private Transform attackPoint;
+    [SerializeField] private float attackRadius = 0.8f;
+    [SerializeField] private float attackDamage = 1f;
+    [SerializeField] private LayerMask whatIsTarget;
 
     public bool CanDash() => Time.time >= lastDashEndTime + dashCooldown;
     public void StartDashCooldown() => lastDashEndTime = Time.time;
@@ -51,6 +58,7 @@ public class Player : Entity
         jumpState = new Player_JumpState(this, stateMachine, "jumpFall");
         fallState = new Player_FallState(this, stateMachine, "jumpFall");
         dashState = new Player_DashState(this, stateMachine, "isDashing");
+        attackState = new Player_AttackState(this, stateMachine, "isAttacking");
     }
 
     protected override void Update()
@@ -97,6 +105,32 @@ public class Player : Entity
         if (playerInput.Player.Jump.WasPressedThisFrame())
         {
             jumpBufferCounter = jumpBufferTime;
+        }
+    }
+    
+    public override void DamageTargets()
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(attackPoint.position, attackRadius, whatIsTarget);
+        Debug.Log("DamageTargets: " + hits.Length + " colliders");
+
+        foreach (Collider2D hit in hits)
+        {
+            IDamageable target = hit.GetComponentInParent<IDamageable>();
+            Debug.Log("Golpeé a " + hit.name + ", IDamageable: " + (target != null));
+
+            if (target != null)
+                target.TakeDamage(attackDamage, transform);
+        }
+    }
+
+    protected override void OnDrawGizmos()
+    {
+        base.OnDrawGizmos();
+
+        if (attackPoint != null)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(attackPoint.position, attackRadius);
         }
     }
 }
